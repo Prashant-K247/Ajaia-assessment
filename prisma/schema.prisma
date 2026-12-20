@@ -1,0 +1,56 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  createdAt DateTime @default(now())
+
+  documents Document[]      @relation("owner")
+  edited    Document[]      @relation("lastEditor")
+  shares    DocumentShare[]
+}
+
+model Document {
+  id           String   @id @default(cuid())
+  title        String
+  // TipTap JSON, see ARCHITECTURE.md
+  content      Json
+  ownerId      String
+  lastEditorId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  owner      User            @relation("owner", fields: [ownerId], references: [id], onDelete: Cascade)
+  lastEditor User?           @relation("lastEditor", fields: [lastEditorId], references: [id], onDelete: SetNull)
+  shares     DocumentShare[]
+
+  @@index([ownerId])
+}
+
+enum Role {
+  VIEWER
+  EDITOR
+}
+
+model DocumentShare {
+  id         String   @id @default(cuid())
+  documentId String
+  userId     String
+  role       Role
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([userId])
+}
