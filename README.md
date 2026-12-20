@@ -1,3 +1,6 @@
+Deployed link - https://ajaia-assessment-o9jl.onrender.com/login
+video explaination - https://drive.google.com/file/d/1-xNpj-Xw852Bb4P_O1g2ol64wBQuNnI4/view?usp=sharing
+
 # Ajaia Docs
 
 A small collaborative-ish document editor, built for the take-home. You can write, format, import, and share documents with other users. It is not real-time: two people editing the same doc at once will overwrite each other (see Known issues).
